@@ -734,24 +734,60 @@ export function DashboardPages({
         {/* ── OVERVIEW TAB ────────────────────────────────────────────────────────── */}
         {section === 'overview' && (
           <div className="space-y-6">
+            {/* High-Contrast Readiness Command Banner */}
+            <section className="relative overflow-hidden rounded-3xl bg-slate-950 text-white p-5 sm:p-7 border border-slate-800 shadow-[0_18px_45px_-12px_rgba(15,23,42,0.35)]">
+              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-themeAccent/25 blur-3xl pointer-events-none" />
+              <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-semibold text-slate-200">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                    {user ? `Signed in as ${user.name}` : 'Guest Workspace · Sign in to sync cloud progress'}
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                    Engineering Readiness Overview
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+                    Track GitHub contributions, LeetCode DSA mastery, ATS resume readiness, and query the Hybrid RAG assistant.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                  <button
+                    onClick={() => onOpenAssistant()}
+                    className="inline-flex items-center gap-2 rounded-2xl bg-themeAccent px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-themeAccentHover active:scale-95 transition-all"
+                  >
+                    <MessageSquare size={15} />
+                    Open AI Assistant
+                  </button>
+                  <button
+                    onClick={() => onSectionChange('resume')}
+                    className="inline-flex items-center gap-2 rounded-2xl bg-white/10 border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 active:scale-95 transition-all"
+                  >
+                    <FileText size={15} />
+                    Score Resume
+                  </button>
+                </div>
+              </div>
+            </section>
+
             {/* Metric Stat Cards */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              <div className={`${card} hover:border-themeAccent/50`}>
+              <div className={`${card} border-t-4 border-t-themeAccent hover:border-themeAccent/50`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-themeTextSecondary">GitHub Commits</span>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-themeAccent/10 text-themeAccent">
-                    <GitBranch size={16} />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-themeAccent/15 text-themeAccent">
+                    <GitBranch size={17} />
                   </div>
                 </div>
                 <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">{github?.activity_totals?.commits ?? 0}</div>
                 <p className="mt-1 text-[11px] text-themeTextSecondary">Recorded in past year</p>
               </div>
 
-              <div className={`${card} hover:border-themeAccent/50`}>
+              <div className={`${card} border-t-4 border-t-themeAccent hover:border-themeAccent/50`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-themeTextSecondary">LeetCode Solved</span>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-themeAccent/10 text-themeAccent">
-                    <Code2 size={16} />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-themeAccent/15 text-themeAccent">
+                    <Code2 size={17} />
                   </div>
                 </div>
                 <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">
@@ -760,11 +796,11 @@ export function DashboardPages({
                 <p className="mt-1 text-[11px] text-themeTextSecondary">Self-reported &amp; verified</p>
               </div>
 
-              <div className={`${card} hover:border-amber-300`}>
+              <div className={`${card} border-t-4 border-t-amber-500 hover:border-amber-400`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-themeTextSecondary">Current Streak</span>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600">
-                    <Flame size={16} />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600">
+                    <Flame size={17} />
                   </div>
                 </div>
                 <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight flex items-baseline gap-1.5">
@@ -773,11 +809,11 @@ export function DashboardPages({
                 <p className="mt-1 text-[11px] text-themeTextSecondary">Active preparation streak</p>
               </div>
 
-              <div className={`${card} hover:border-yellow-300`}>
+              <div className={`${card} border-t-4 border-t-yellow-500 hover:border-yellow-400`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-themeTextSecondary">Longest Streak</span>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-yellow-500/15 text-yellow-600">
-                    <Trophy size={16} />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-yellow-500/15 text-yellow-600">
+                    <Trophy size={17} />
                   </div>
                 </div>
                 <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight flex items-baseline gap-1.5">
@@ -794,8 +830,13 @@ export function DashboardPages({
                 className={`${card} cursor-pointer group hover:border-themeAccent/60`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/10 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
-                    <GitBranch size={18} />
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/15 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
+                      <GitBranch size={18} />
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-themeBg border border-themeBorder text-themeTextSecondary">
+                      OAuth 2.0
+                    </span>
                   </div>
                   <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
@@ -810,8 +851,13 @@ export function DashboardPages({
                 className={`${card} cursor-pointer group hover:border-themeAccent/60`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/10 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
-                    <Code2 size={18} />
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/15 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
+                      <Code2 size={18} />
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-themeBg border border-themeBorder text-themeTextSecondary">
+                      DSA Tracker
+                    </span>
                   </div>
                   <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
@@ -826,8 +872,13 @@ export function DashboardPages({
                 className={`${card} cursor-pointer group hover:border-themeAccent/60`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/10 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
-                    <FileText size={18} />
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/15 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
+                      <FileText size={18} />
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-themeBg border border-themeBorder text-themeTextSecondary">
+                      Groq ATS
+                    </span>
                   </div>
                   <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
@@ -839,24 +890,24 @@ export function DashboardPages({
             </div>
 
             {/* Overview Combined Calendar View */}
-            {combinedWeeks.length > 0 && (
-              <section className={card}>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="text-base font-bold">Unified 52-Week Activity Heatmap</h2>
-                    <p className="text-xs text-themeTextSecondary mt-0.5">
-                      Combines GitHub commits with LeetCode problem solves
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 text-[10px] text-themeTextSecondary">
-                    <span>Less</span>
-                    {['#f1f5f9', '#fbcfe8', '#f43f5e', '#be123c'].map(c => (
-                      <span key={c} className="h-3 w-3 rounded-[3px] border border-black/5" style={{ backgroundColor: c }} />
-                    ))}
-                    <span>More</span>
-                  </div>
+            <section className={card}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold">Unified 52-Week Activity Heatmap</h2>
+                  <p className="text-xs text-themeTextSecondary mt-0.5">
+                    Combines GitHub commits with LeetCode problem solves
+                  </p>
                 </div>
+                <div className="flex items-center gap-2 text-[10px] text-themeTextSecondary">
+                  <span>Less</span>
+                  {['#f1f5f9', '#fbcfe8', '#f43f5e', '#be123c'].map(c => (
+                    <span key={c} className="h-3 w-3 rounded-[3px] border border-black/5" style={{ backgroundColor: c }} />
+                  ))}
+                  <span>More</span>
+                </div>
+              </div>
 
+              {combinedWeeks.length > 0 ? (
                 <div className="mt-5 overflow-x-auto pb-2 scrollbar-none">
                   <div className="flex min-w-max gap-1">
                     {combinedWeeks.map((week, wIdx) => (
@@ -873,8 +924,22 @@ export function DashboardPages({
                     ))}
                   </div>
                 </div>
-              </section>
-            )}
+              ) : (
+                <div className="mt-5 rounded-2xl border border-dashed border-themeBorder bg-themeBg p-6 text-center">
+                  <p className="text-xs text-themeTextSecondary mb-3">
+                    No activity recorded yet. Connect GitHub or log LeetCode daily solves to populate your 52-week heatmap.
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <button onClick={() => onSectionChange('github')} className={secondaryBtn}>
+                      <GitBranch size={14} className="text-themeAccent" /> Connect GitHub
+                    </button>
+                    <button onClick={() => onSectionChange('leetcode')} className={secondaryBtn}>
+                      <Code2 size={14} className="text-themeAccent" /> Log LeetCode Solve
+                    </button>
+                  </div>
+                </div>
+              )}
+            </section>
           </div>
         )}
 

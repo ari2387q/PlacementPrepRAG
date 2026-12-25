@@ -15,7 +15,7 @@ export default {
         themeBubbleAi: "var(--color-bubble-ai)",
         themeTextPrimary: "var(--color-text-primary)",
         themeTextSecondary: "var(--color-text-secondary)",
-        themeAccent: "var(--color-accent)",
+        themeAccent: "rgb(var(--color-accent-rgb) / <alpha-value>)",
         themeAccentHover: "var(--color-accent-hover)",
         themeAccentLight: "var(--color-accent-light)",
       },

@@ -14,6 +14,7 @@
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-accent: #E11D48;
+  --color-accent-rgb: 225 29 72;
   --color-accent-hover: #BE123C;
   --color-accent-light: rgba(225, 29, 72, 0.10);
   color-scheme: light;
@@ -29,6 +30,7 @@ body.theme-rose {
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-accent: #E11D48;
+  --color-accent-rgb: 225 29 72;
   --color-accent-hover: #BE123C;
   --color-accent-light: rgba(225, 29, 72, 0.10);
   color-scheme: light;
@@ -44,6 +46,7 @@ body.theme-mint {
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-accent: #059669;
+  --color-accent-rgb: 5 150 105;
   --color-accent-hover: #047857;
   --color-accent-light: rgba(5, 150, 105, 0.10);
   color-scheme: light;
@@ -59,6 +62,7 @@ body.theme-sky {
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-accent: #0284C7;
+  --color-accent-rgb: 2 132 199;
   --color-accent-hover: #0369A1;
   --color-accent-light: rgba(2, 132, 199, 0.10);
   color-scheme: light;
@@ -75,6 +79,7 @@ body.theme-cyberpunk {
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-accent: #E11D48;
+  --color-accent-rgb: 225 29 72;
   --color-accent-hover: #BE123C;
   --color-accent-light: rgba(225, 29, 72, 0.10);
   color-scheme: light;
@@ -89,6 +94,7 @@ body.theme-emerald {
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-accent: #059669;
+  --color-accent-rgb: 5 150 105;
   --color-accent-hover: #047857;
   --color-accent-light: rgba(5, 150, 105, 0.10);
   color-scheme: light;
@@ -103,6 +109,7 @@ body.theme-light {
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-accent: #0284C7;
+  --color-accent-rgb: 2 132 199;
   --color-accent-hover: #0369A1;
   --color-accent-light: rgba(2, 132, 199, 0.10);
   color-scheme: light;
