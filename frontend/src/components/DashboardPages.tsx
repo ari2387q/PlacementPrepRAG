@@ -597,10 +597,10 @@ export function DashboardPages({
     return { currentStreak: current, maxStreak: max, combinedWeeks: mergedWeeks };
   }, [github?.activity_weeks, dailySolves]);
 
-  // Clean, modern light card styling
-  const card = 'rounded-3xl border border-themeBorder bg-white p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.08)]';
-  const actionBtn = 'inline-flex items-center gap-2 rounded-xl bg-themeAccent px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-90 active:scale-95 transition-all';
-  const secondaryBtn = 'inline-flex items-center gap-2 rounded-xl border border-themeBorder bg-slate-50 px-4 py-2.5 text-sm font-medium hover:border-themeAccent/40 hover:bg-white active:scale-95 transition-all';
+  // Clean, modern light card styling with strong surface contrast
+  const card = 'rounded-2xl sm:rounded-3xl border border-themeBorder bg-themeCard p-4 sm:p-6 shadow-[0_4px_24px_-6px_rgba(15,23,42,0.08)] transition-all duration-300 hover:shadow-[0_12px_32px_-6px_rgba(15,23,42,0.12)] hover:-translate-y-0.5';
+  const actionBtn = 'inline-flex items-center gap-2 rounded-xl bg-themeAccent px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-themeAccentHover active:scale-95 transition-all';
+  const secondaryBtn = 'inline-flex items-center gap-2 rounded-xl border border-themeBorder bg-themeSidebar px-4 py-2.5 text-sm font-medium hover:border-themeAccent/50 hover:bg-white active:scale-95 transition-all';
 
   // Navigation Items
   const navItems = [
@@ -624,26 +624,26 @@ export function DashboardPages({
       />
 
       {/* Top Application Bar */}
-      <header className="sticky top-0 z-30 border-b border-themeBorder bg-white/95 backdrop-blur-md px-6 py-4">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 border-b border-themeBorder bg-themeCard/95 backdrop-blur-md px-4 sm:px-6 py-3 sm:py-4 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4">
           <div 
-            className={`flex items-center gap-3 ${onBackToLanding ? 'cursor-pointer group' : ''}`}
+            className={`flex items-center gap-2.5 sm:gap-3 min-w-0 ${onBackToLanding ? 'cursor-pointer group' : ''}`}
             onClick={onBackToLanding}
             title={onBackToLanding ? "Return to Landing Page" : undefined}
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/15 text-themeAccent font-black text-xl transition-transform group-hover:scale-105">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-themeAccent/15 text-themeAccent font-black text-lg sm:text-xl transition-transform group-hover:scale-105">
               P
             </div>
-            <div>
-              <h1 className="text-lg font-bold leading-none tracking-tight group-hover:text-themeAccent transition-colors">Placement-Prep</h1>
-              <p className="text-xs text-themeTextSecondary mt-0.5">Campus Placement & Engineering Readiness</p>
+            <div className="min-w-0">
+              <h1 className="text-base sm:text-lg font-bold leading-none tracking-tight group-hover:text-themeAccent transition-colors truncate">Placement-Prep</h1>
+              <p className="hidden sm:block text-xs text-themeTextSecondary mt-0.5 truncate">Campus Placement & Engineering Readiness</p>
             </div>
           </div>
 
           {/* Quick Action: Jump to AI Agent and Theme Picker */}
-          <div className="flex items-center gap-2.5 flex-wrap justify-end">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 justify-end">
             {setTheme && (
-              <div className="flex items-center gap-1 bg-slate-100/80 border border-themeBorder/80 rounded-full p-1 shadow-xs">
+              <div className="flex items-center gap-0.5 sm:gap-1 bg-themeBg border border-themeBorder rounded-full p-0.5 sm:p-1 shadow-xs">
                 {([
                   { id: 'rose' as const, label: 'Rose', icon: '🌸' },
                   { id: 'mint' as const, label: 'Mint', icon: '🌿' },
@@ -652,15 +652,15 @@ export function DashboardPages({
                   <button
                     key={t.id}
                     onClick={() => setTheme(t.id)}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                    className={`flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
                       theme === t.id
                         ? 'bg-themeAccent text-white shadow-xs'
-                        : 'text-themeTextSecondary hover:text-themeTextPrimary hover:bg-white'
+                        : 'text-themeTextSecondary hover:text-themeTextPrimary hover:bg-themeCard'
                     }`}
                     title={`Switch to ${t.label} theme`}
                   >
                     <span className="text-xs">{t.icon}</span>
-                    <span className="hidden sm:inline text-[11px]">{t.label}</span>
+                    <span className="hidden md:inline text-[11px]">{t.label}</span>
                   </button>
                 ))}
               </div>
@@ -668,10 +668,10 @@ export function DashboardPages({
 
             <button
               onClick={() => onOpenAssistant()}
-              className="inline-flex items-center gap-2 rounded-2xl bg-themeAccent/10 border border-themeAccent/20 px-4 py-2 text-xs font-semibold text-themeAccent hover:bg-themeAccent hover:text-white transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl bg-themeAccent text-white px-3 sm:px-4 py-2 text-xs font-semibold hover:bg-themeAccentHover active:scale-95 transition-all shadow-sm"
             >
               <MessageSquare size={14} />
-              AI Assistant
+              <span className="hidden xs:inline sm:inline">AI Assistant</span>
             </button>
 
             {user ? (
@@ -723,7 +723,7 @@ export function DashboardPages({
       </header>
 
       {/* Main Content Area */}
-      <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
+      <main key={section} className="mx-auto max-w-7xl p-3.5 sm:p-6 lg:p-8 animate-fade-slide-up">
         {notice && (
           <div className="mb-6 flex items-center justify-between rounded-2xl border border-themeAccent/20 bg-themeAccent/10 px-4 py-3 text-xs text-themeTextPrimary animate-in fade-in duration-200">
             <span>{notice}</span>

@@ -146,7 +146,9 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
   const [activeSection, setActiveSection] = useState<DashboardSection | 'assistant'>('overview');
 
   // UI Panels
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [showQuizDeck, setShowQuizDeck] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
@@ -684,7 +686,7 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
   }
 
   return (
-    <div className="flex h-screen w-screen bg-themeBg text-themeTextPrimary overflow-hidden font-sans p-2 md:p-4 lg:p-6 gap-4">
+    <div className="flex h-[100dvh] w-screen bg-themeBg text-themeTextPrimary overflow-hidden font-sans p-0 md:p-4 lg:p-6 md:gap-4 relative">
 
       {/* Modals */}
       <QuoteTooltip containerRef={mainChatRef} onQuote={handleQuoteText} />
@@ -712,11 +714,21 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
         }}
       />
 
+      {/* Mobile Sidebar Backdrop */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-30 md:hidden animate-in fade-in duration-200"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
       {/* ── SIDEBAR ─────────────────────────────────────────────────────────── */}
       <aside
         className={`${
-          isSidebarOpen ? 'w-72 lg:w-80 flex' : 'w-0 hidden'
-        } flex-col flex-shrink-0 glass-panel rounded-[2.5rem] p-5 justify-between transition-all duration-300 z-20`}
+          isSidebarOpen
+            ? 'fixed inset-y-2 left-2 z-40 w-[85vw] max-w-[300px] flex md:static md:w-72 lg:w-80'
+            : 'hidden'
+        } flex-col flex-shrink-0 bg-themeSidebar border border-themeBorder shadow-[0_12px_40px_-8px_rgba(15,23,42,0.16)] md:shadow-[0_8px_30px_-8px_rgba(15,23,42,0.08)] rounded-3xl md:rounded-[2rem] p-4 sm:p-5 justify-between transition-all duration-300`}
       >
         {/* Upper Sidebar */}
         <div className="space-y-5 overflow-y-auto pr-1 flex-1">
@@ -745,7 +757,7 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
           </div>
 
           {/* Quick RAG Info Card */}
-          <div className="p-3.5 rounded-xl bg-themeCard border border-themeBorder/60 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-themeCard border border-themeBorder shadow-2xs space-y-1.5">
             <span className="text-[10px] uppercase font-bold tracking-widest text-themeAccent flex items-center gap-1">
               <Layers className="w-3 h-3" /> Dual Retrieval Engine
             </span>
@@ -826,19 +838,27 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
         <div className="space-y-4 pt-4 border-t border-themeBorder/50 flex-shrink-0">
 
           {/* Privacy & Storage Indicator */}
-          <div className="p-3 rounded-xl bg-themeCard/60 border border-themeBorder/60 space-y-1 text-xs">
-            <div className="flex items-center justify-between">
+          <div className="p-3 rounded-2xl bg-themeCard border border-themeBorder shadow-2xs space-y-1.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-themeTextPrimary flex items-center gap-1.5 text-[11px]">
                 <Shield className="w-3.5 h-3.5 text-themeAccent" /> Storage Mode
               </span>
-              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${cloudSyncEnabled ? 'bg-emerald-500/10 text-emerald-600' : 'bg-slate-200/50 text-slate-600'}`}>
+              <button
+                type="button"
+                onClick={toggleCloudSync}
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border transition-all ${
+                  cloudSyncEnabled
+                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700'
+                    : 'bg-themeBg border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary'
+                }`}
+              >
                 {cloudSyncEnabled ? 'Cloud Synced' : 'Local Only'}
-              </span>
+              </button>
             </div>
             <p className="text-[10px] text-themeTextSecondary leading-tight m-0">
               {cloudSyncEnabled 
                 ? 'Chat history is synced to your Google account.' 
-                : 'Conversations are stored privately in your browser.'}
+                : 'Stored privately in your browser. Click badge to sync.'}
             </p>
           </div>
 
@@ -857,37 +877,37 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
       </aside>
 
       {/* ── MAIN CHAT AREA ───────────────────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col min-w-0 glass-panel rounded-[2.5rem] overflow-hidden relative">
+      <div className="flex-1 flex flex-col min-w-0 bg-themeCard md:border md:border-themeBorder md:shadow-[0_8px_30px_-8px_rgba(15,23,42,0.08)] rounded-none md:rounded-[2rem] overflow-hidden relative">
 
         {/* Header */}
-        <header className="flex-shrink-0 bg-themeSidebar/40 border-b border-themeBorder/30 backdrop-blur px-6 py-4 flex items-center justify-between z-10">
-          <div className="flex items-center gap-3">
+        <header className="flex-shrink-0 bg-themeCard/95 border-b border-themeBorder backdrop-blur-md px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 z-10">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="p-2 rounded-full glass-button text-themeTextSecondary hover:text-themeTextPrimary"
+              className="p-2 rounded-xl glass-button text-themeTextSecondary hover:text-themeTextPrimary flex-shrink-0"
               title="Toggle sidebar"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <h1
-                  className="text-base font-bold text-themeTextPrimary m-0 leading-tight cursor-pointer hover:text-themeAccent transition-colors"
+                  className="text-sm sm:text-base font-bold text-themeTextPrimary m-0 leading-tight cursor-pointer hover:text-themeAccent transition-colors truncate"
                   onClick={onBackToLanding}
                   title="Back to home"
                 >Placement-Prep</h1>
-                <span className="flex h-2 w-2 relative">
+                <span className="flex h-2 w-2 relative flex-shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
               </div>
-              <p className="text-[10px] text-themeTextSecondary m-0 leading-none">Smart Placement Assistant</p>
+              <p className="hidden sm:block text-[10px] text-themeTextSecondary m-0 leading-none">Smart Placement Assistant</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap justify-end">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 justify-end">
             {/* Theme Picker Up Top */}
-            <div className="flex items-center gap-1 bg-themeCard/90 border border-themeBorder/80 rounded-full p-1 shadow-xs">
+            <div className="flex items-center gap-0.5 sm:gap-1 bg-themeBg border border-themeBorder rounded-full p-0.5 sm:p-1 shadow-xs">
               {([
                 { id: 'rose' as const, label: 'Rose', icon: '🌸' },
                 { id: 'mint' as const, label: 'Mint', icon: '🌿' },
@@ -896,7 +916,7 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
                 <button
                   key={t.id}
                   onClick={() => setTheme(t.id)}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                  className={`flex items-center gap-1 px-1.5 sm:px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
                     theme === t.id
                       ? 'bg-themeAccent text-white shadow-xs'
                       : 'text-themeTextSecondary hover:text-themeTextPrimary hover:bg-themeCard'
@@ -904,39 +924,39 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
                   title={`Switch to ${t.label} theme`}
                 >
                   <span className="text-xs">{t.icon}</span>
-                  <span className="hidden sm:inline text-[11px]">{t.label}</span>
+                  <span className="hidden lg:inline text-[11px]">{t.label}</span>
                 </button>
               ))}
             </div>
 
-            {/* Cloud Sync / Privacy Badge */}
+            {/* Cloud Sync / Privacy Badge (desktop; also in sidebar on mobile) */}
             <button
               onClick={toggleCloudSync}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all shadow-xs ${
+              className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all shadow-xs ${
                 cloudSyncEnabled
                   ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700'
-                  : 'bg-themeCard border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary'
+                  : 'bg-themeBg border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary'
               }`}
               title={cloudSyncEnabled ? 'Cloud Sync Enabled: Chat history synced to your Google account' : 'Local Only: Conversations stored strictly in your browser (click to enable cloud sync)'}
             >
-              <span className={`w-2 h-2 rounded-full ${cloudSyncEnabled ? 'bg-emerald-500 animate-pulse' : 'bg-slate-300'}`} />
-              <span className="hidden md:inline text-[11px]">{cloudSyncEnabled ? 'Cloud Sync' : 'Local Only'}</span>
+              <span className={`w-2 h-2 rounded-full ${cloudSyncEnabled ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+              <span className="text-[11px]">{cloudSyncEnabled ? 'Cloud Sync' : 'Local Only'}</span>
             </button>
 
             {/* Export Chat Button */}
             <button
               onClick={exportChatMarkdown}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary hover:border-themeAccent/40 bg-themeCard transition-all text-xs font-semibold shadow-xs"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary hover:border-themeAccent/50 bg-themeBg transition-all text-xs font-semibold shadow-xs"
               title="Export chat history as Markdown file"
             >
               <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-[11px]">Export</span>
+              <span className="hidden lg:inline text-[11px]">Export</span>
             </button>
 
             {/* Dashboard Navigation */}
             <button 
               onClick={() => setActiveSection('overview')} 
-              className="rounded-full border border-themeBorder px-3.5 py-1.5 text-xs font-semibold text-themeTextSecondary transition hover:border-themeAccent/50 hover:text-themeTextPrimary bg-themeCard shadow-xs"
+              className="rounded-full bg-themeAccent/10 border border-themeAccent/25 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-themeAccent transition hover:bg-themeAccent hover:text-white active:scale-95 shadow-xs"
             >
               Dashboard
             </button>
@@ -945,11 +965,12 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
             {uploadedFile && (
               <button
                 onClick={handleToggleQuizDeck}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition-all shadow-xs ${
+                className={`flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full border text-xs font-bold transition-all shadow-xs ${
                   showQuizDeck
                     ? 'bg-themeAccent border-themeAccent text-white'
                     : 'bg-themeAccent/15 border-themeAccent/40 text-themeAccent hover:bg-themeAccent/25'
                 }`}
+                title="Practice Quiz"
               >
                 <QuizIcon className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">⚡ Quiz</span>
@@ -959,7 +980,7 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
             {/* Auth Button */}
             <button
               onClick={() => setShowAuthModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary hover:border-themeAccent/40 bg-themeCard transition-all text-xs font-semibold shadow-xs"
+              className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full border border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary hover:border-themeAccent/50 bg-themeBg transition-all text-xs font-semibold shadow-xs"
               title={user ? user.name : 'Sign In with Google'}
             >
               {user ? (
@@ -971,7 +992,7 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
                       <User className="w-3 h-3 text-themeAccent" />
                     </div>
                   )}
-                  <span className="hidden sm:inline max-w-[80px] truncate">{user.name.split(' ')[0]}</span>
+                  <span className="hidden md:inline max-w-[80px] truncate">{user.name.split(' ')[0]}</span>
                 </>
               ) : (
                 <>
@@ -984,18 +1005,18 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
             {/* Clear / Purge Button */}
             <button
               onClick={() => setShowConfirmDialog(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-themeTextSecondary hover:text-rose-600 hover:bg-rose-50 border border-themeBorder hover:border-rose-300 transition-all text-xs font-semibold shadow-xs"
+              className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-full text-themeTextSecondary hover:text-rose-600 hover:bg-rose-50 border border-themeBorder hover:border-rose-300 bg-themeBg transition-all text-xs font-semibold shadow-xs"
               title="Clear all messages"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Clear</span>
+              <span className="hidden lg:inline">Clear</span>
             </button>
           </div>
         </header>
 
         {/* Messages */}
-        <main ref={mainChatRef} className="flex-1 overflow-y-auto px-4 md:px-8 py-6 w-full bg-gradient-to-b from-transparent to-themeCard/10">
-          <div className="max-w-3xl mx-auto w-full flex flex-col space-y-6">
+        <main ref={mainChatRef} className="flex-1 overflow-y-auto px-3 sm:px-6 md:px-8 py-4 sm:py-6 w-full bg-gradient-to-b from-themeBg/40 to-themeBg/70">
+          <div className="max-w-3xl mx-auto w-full flex flex-col space-y-4 sm:space-y-6">
 
             {/* Quiz Deck */}
             {uploadedFile && showQuizDeck && (
@@ -1013,36 +1034,36 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`flex items-start gap-3.5 max-w-[85%] ${
+                className={`animate-message-in flex items-start gap-2.5 sm:gap-3.5 max-w-[92%] sm:max-w-[84%] ${
                   message.role === 'user' ? 'self-end flex-row-reverse' : 'self-start'
                 }`}
               >
                 {/* Avatar */}
                 <div
-                  className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg ${
+                  className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-xs ${
                     message.role === 'user'
-                      ? 'bg-themeAccent/20 text-themeAccent border border-themeAccent/40 shadow-[0_0_10px_rgba(56,189,248,0.2)]'
-                      : 'bg-themeCard/80 border border-themeBorder text-themeAccent shadow-[0_0_10px_rgba(0,0,0,0.2)] backdrop-blur-md'
+                      ? 'bg-themeAccent text-white'
+                      : 'bg-themeCard border border-themeBorder text-themeAccent'
                   }`}
                 >
                   {message.role === 'user' ? (
                     user?.picture ? (
                       <img src={user.picture} alt="You" className="w-full h-full rounded-full object-cover" referrerPolicy="no-referrer" />
                     ) : (
-                      <User className="w-4 h-4" />
+                      <User className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     )
                   ) : (
-                    <Bot className={`w-4 h-4 ${message.isStreaming ? 'animate-pulse' : ''}`} />
+                    <Bot className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${message.isStreaming ? 'animate-pulse' : ''}`} />
                   )}
                 </div>
 
                 {/* Message Bubble */}
-                <div className={`flex flex-col ${message.role === 'user' ? 'items-end' : 'items-start'} space-y-1 w-full`}>
+                <div className={`flex flex-col ${message.role === 'user' ? 'items-end' : 'items-start'} space-y-1 min-w-0 flex-1`}>
                   <div
-                    className={`px-5 py-3.5 rounded-[1.75rem] shadow-xs text-sm leading-relaxed border transition-all ${
+                    className={`px-3.5 py-2.5 sm:px-5 sm:py-3.5 rounded-2xl sm:rounded-3xl text-[13.5px] sm:text-sm leading-relaxed border transition-all max-w-full overflow-x-auto ${
                       message.role === 'user'
                         ? 'bg-themeAccent text-white border-transparent rounded-tr-xs shadow-sm font-medium'
-                        : 'bg-themeCard border-themeBorder text-themeTextPrimary rounded-tl-xs shadow-xs'
+                        : 'bg-themeCard border-themeBorder text-themeTextPrimary rounded-tl-xs shadow-[0_2px_12px_-3px_rgba(15,23,42,0.06)]'
                     }`}
                   >
                     {message.content
@@ -1085,16 +1106,16 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
 
             {/* Loading indicator (shown before first stream token arrives) */}
             {isLoading && messages[messages.length - 1]?.role !== 'assistant' && (
-              <div className="flex items-start gap-3.5 self-start max-w-[85%]">
-                <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-themeCard/80 border border-themeBorder text-themeAccent backdrop-blur-md">
-                  <Bot className="w-4 h-4 animate-pulse" />
+              <div className="animate-message-in flex items-start gap-2.5 sm:gap-3.5 self-start max-w-[92%] sm:max-w-[85%]">
+                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-themeCard border border-themeBorder text-themeAccent shadow-xs">
+                  <Bot className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-pulse" />
                 </div>
-                <div className="px-5 py-4 rounded-[2rem] rounded-tl-sm bg-themeCard/60 border border-themeBorder/60 backdrop-blur-md shadow-lg">
+                <div className="px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl sm:rounded-3xl rounded-tl-xs bg-themeCard border border-themeBorder shadow-sm">
                   <div className="flex items-center space-x-2">
-                    <div className="w-2.5 h-2.5 bg-themeAccent rounded-full animate-bounce [animation-delay:-0.3s] shadow-[0_0_8px_rgba(56,189,248,0.5)]"></div>
-                    <div className="w-2.5 h-2.5 bg-themeAccent rounded-full animate-bounce [animation-delay:-0.15s] shadow-[0_0_8px_rgba(56,189,248,0.5)]"></div>
-                    <div className="w-2.5 h-2.5 bg-themeAccent rounded-full animate-bounce shadow-[0_0_8px_rgba(56,189,248,0.5)]"></div>
-                    <span className="text-xs text-themeAccent/80 ml-2 select-none uppercase tracking-widest font-bold">Querying Data...</span>
+                    <div className="w-2 h-2 bg-themeAccent rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                    <div className="w-2 h-2 bg-themeAccent rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                    <div className="w-2 h-2 bg-themeAccent rounded-full animate-bounce"></div>
+                    <span className="text-[11px] text-themeAccent ml-1.5 select-none uppercase tracking-wider font-bold">Searching RAG...</span>
                   </div>
                 </div>
               </div>
@@ -1105,12 +1126,12 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
         </main>
 
         {/* Input Footer */}
-        <footer className="flex-shrink-0 bg-themeSidebar/40 border-t border-themeBorder/30 backdrop-blur-md py-5 px-4 md:px-8">
-          <div className="max-w-3xl mx-auto w-full flex flex-col space-y-4">
+        <footer className="flex-shrink-0 bg-themeCard border-t border-themeBorder py-3 px-3 sm:py-4 sm:px-6 md:px-8">
+          <div className="max-w-3xl mx-auto w-full flex flex-col space-y-2.5 sm:space-y-3.5">
 
             {/* Suggested Interview Prep Topics — shown only before first query */}
             {messages.length <= 1 && !isLoading && (
-              <div className="flex flex-col space-y-2">
+              <div className="flex flex-col space-y-2 animate-fade-slide-up">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-themeTextSecondary flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-themeAccent" />
                   Suggested interview prep topics
@@ -1123,7 +1144,7 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
                         setInput(topic.prompt);
                         textareaRef.current?.focus();
                       }}
-                      className="text-left px-4 py-3 rounded-2xl bg-themeCard border border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary hover:bg-themeSidebar hover:border-themeAccent/40 transition-all duration-200 text-xs flex items-center justify-between group shadow-2xs"
+                      className="text-left px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-themeBg border border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary hover:bg-themeCard hover:border-themeAccent/50 hover:-translate-y-0.5 transition-all duration-200 text-xs flex items-center justify-between group shadow-2xs"
                     >
                       <div className="flex flex-col truncate pr-2">
                         <span className="font-semibold text-themeTextPrimary text-[11px]">{topic.title}</span>
@@ -1138,28 +1159,28 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
 
             {/* Error */}
             {error && (
-              <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs">
-                <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+              <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                <AlertCircle className="w-4 h-4 text-rose-500 flex-shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {/* Input Form */}
-            <form onSubmit={onSubmit} className="relative flex items-end gap-2.5">
-              <div className="relative flex-1 bg-themeCard/60 backdrop-blur-xl border border-themeBorder focus-within:border-themeAccent/80 focus-within:ring-2 focus-within:ring-themeAccent/20 focus-within:shadow-[0_0_20px_rgba(56,189,248,0.15)] rounded-[2rem] transition-all duration-300 overflow-hidden flex flex-col px-5 py-3">
+            <form onSubmit={onSubmit} className="relative flex items-end gap-2">
+              <div className="relative flex-1 bg-themeBg border border-themeBorder focus-within:bg-themeCard focus-within:border-themeAccent focus-within:ring-2 focus-within:ring-themeAccent/15 rounded-2xl sm:rounded-3xl transition-all duration-200 overflow-hidden flex flex-col px-3.5 sm:px-4 py-2 sm:py-2.5">
 
                 {/* Uploaded File Badge */}
                 {uploadedFile && (
-                  <div className="flex items-center justify-between gap-2 mb-2 bg-themeBg/60 border border-themeBorder rounded-lg px-2.5 py-1.5 text-xs text-themeTextSecondary">
+                  <div className="flex items-center justify-between gap-2 mb-2 bg-themeCard border border-themeBorder rounded-xl px-2.5 py-1.5 text-xs text-themeTextSecondary">
                     <div className="flex items-center gap-2 truncate">
-                      <FileText className="w-4 h-4 text-themeAccent" />
-                      <span className="truncate max-w-[180px] font-medium">{uploadedFile.filename}</span>
+                      <FileText className="w-4 h-4 text-themeAccent flex-shrink-0" />
+                      <span className="truncate max-w-[160px] sm:max-w-[220px] font-medium text-themeTextPrimary">{uploadedFile.filename}</span>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-shrink-0">
                       <button type="button" onClick={handleToggleQuizDeck} className="text-[10px] font-bold text-themeAccent hover:underline">
-                        {showQuizDeck ? "Hide Quiz" : "⚡ Practice Quiz"}
+                        {showQuizDeck ? "Hide Quiz" : "⚡ Quiz"}
                       </button>
-                      <button type="button" onClick={handleRemoveFile} className="hover:text-rose-500 transition-colors p-0.5 rounded hover:bg-rose-500/10" title="Remove PDF">
+                      <button type="button" onClick={handleRemoveFile} className="hover:text-rose-600 transition-colors p-0.5 rounded hover:bg-rose-50" title="Remove PDF">
                         <X className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -1168,7 +1189,7 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
 
                 {/* Uploading Banner */}
                 {isUploading && (
-                  <div className="flex items-center gap-2 mb-2 bg-indigo-500/10 border border-indigo-500/30 rounded-lg px-2.5 py-1.5 text-xs text-indigo-300">
+                  <div className="flex items-center gap-2 mb-2 bg-indigo-50 border border-indigo-200 rounded-xl px-2.5 py-1.5 text-xs text-indigo-700">
                     <RefreshCw className="w-4 h-4 animate-spin text-themeAccent" />
                     <span className="animate-pulse font-medium">Embedding PDF chunks into RAM...</span>
                   </div>
@@ -1176,9 +1197,9 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
 
                 {/* Queued Prompt Banner */}
                 {pendingPrompt && (
-                  <div className="flex items-center gap-2 mb-2 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5 text-xs text-amber-300">
-                    <Zap className="w-4 h-4 text-amber-400" />
-                    <span className="truncate font-medium">Prompt queued: "{pendingPrompt}" — auto-sending once indexing finishes</span>
+                  <div className="flex items-center gap-2 mb-2 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 text-xs text-amber-800">
+                    <Zap className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                    <span className="truncate font-medium">Prompt queued: "{pendingPrompt}"</span>
                   </div>
                 )}
 
@@ -1187,7 +1208,7 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
                     type="button"
                     disabled={isUploading || isLoading}
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex-shrink-0 w-8 h-8 rounded-full bg-themeBg/80 border border-themeBorder hover:border-themeAccent/50 text-themeTextSecondary hover:text-themeAccent flex items-center justify-center transition-all hover:shadow-[0_0_10px_rgba(56,189,248,0.2)] mb-0.5"
+                    className="flex-shrink-0 w-8 h-8 rounded-full bg-themeCard border border-themeBorder hover:border-themeAccent text-themeTextSecondary hover:text-themeAccent flex items-center justify-center transition-all active:scale-95"
                     title="Upload PDF document"
                   >
                     <Plus className="w-4 h-4" />
@@ -1198,10 +1219,10 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
                     value={input}
                     onChange={handleTextareaChange}
                     onKeyDown={handleKeyDown}
-                    placeholder={uploadedFile ? `Query ${uploadedFile.filename}...` : "Input query or code..."}
+                    placeholder={uploadedFile ? `Ask about ${uploadedFile.filename}...` : "Ask about DSA, OS, DBMS, or company interviews..."}
                     rows={1}
                     disabled={isLoading}
-                    className="w-full bg-transparent border-0 ring-0 focus:ring-0 outline-none resize-none text-sm text-themeTextPrimary placeholder-themeTextSecondary/60 py-0.5 max-h-[160px] min-h-[24px] font-normal"
+                    className="w-full bg-transparent border-0 ring-0 focus:ring-0 outline-none resize-none text-sm text-themeTextPrimary placeholder-themeTextSecondary/70 py-1.5 max-h-[140px] min-h-[24px] font-normal"
                   />
                 </div>
               </div>
@@ -1209,17 +1230,17 @@ function PlacementWorkspace({ user, login, logout, onBackToLanding }: ReturnType
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
-                className="flex-shrink-0 w-12 h-12 rounded-full bg-themeAccent/20 hover:bg-themeAccent/30 disabled:bg-themeCard/40 disabled:text-themeTextSecondary/40 disabled:border-themeBorder/30 text-themeAccent flex items-center justify-center border border-themeAccent/40 hover:border-themeAccent hover:shadow-[0_0_15px_rgba(56,189,248,0.4)] disabled:shadow-none hover:scale-[1.05] active:scale-[0.95] transition-all duration-300 backdrop-blur-md"
+                className="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-themeAccent hover:bg-themeAccentHover disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center shadow-sm hover:shadow-md hover:scale-[1.03] active:scale-[0.95] transition-all duration-200"
               >
                 {isLoading ? (
-                  <RefreshCw className="w-5 h-5 animate-spin" />
+                  <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
                 ) : (
-                  <Send className="w-5 h-5" />
+                  <Send className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
               </button>
             </form>
 
-            <div className="text-center">
+            <div className="hidden sm:block text-center">
               <span className="text-[10px] text-themeTextSecondary select-none">
                 Enter to send · Shift+Enter for new line · Ctrl+K to focus · Responses stream in real-time
               </span>

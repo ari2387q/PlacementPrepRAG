@@ -1,135 +1,121 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Default Theme: Clean White + Soft Rose */
-  --color-bg: #F8FAFC;
-  --color-sidebar: #FFFFFF;
+  /* Default Theme: Crisp Slate Canvas + Pure White Cards + Rose Accent */
+  --color-bg: #F1F4F9;
+  --color-sidebar: #F8FAFC;
   --color-card: #FFFFFF;
   --color-border: #E2E8F0;
-  --color-bubble-ai: #FFF1F2;
-  --color-text-primary: #0F172A; /* Slate 900 */
-  --color-text-secondary: #334155; /* Slate 700 - high contrast readability */
-  --color-accent: #E11D48; /* Modern Rose 600 */
-  --color-accent-hover: #BE123C;
-  --color-accent-light: rgba(225, 29, 72, 0.08);
-  color-scheme: light;
-}
-
-/* 🌸 White + Rose / Blush Theme */
-body.theme-rose {
-  --color-bg: #FFFBFB;
-  --color-sidebar: #FFFFFF;
-  --color-card: #FFFFFF;
-  --color-border: #FECDD3; /* Soft Rose border */
-  --color-bubble-ai: #FFF1F2;
+  --color-bubble-ai: #FFFFFF;
   --color-text-primary: #0F172A;
-  --color-text-secondary: #334155;
-  --color-accent: #E11D48; 
-  --color-accent-hover: #BE123C;
-  --color-accent-light: rgba(225, 29, 72, 0.08);
-  color-scheme: light;
-}
-
-/* 🌿 White + Mint / Light Green Theme */
-body.theme-mint {
-  --color-bg: #F8FAF8;
-  --color-sidebar: #FFFFFF;
-  --color-card: #FFFFFF;
-  --color-border: #BBF7D0; /* Soft Emerald border */
-  --color-bubble-ai: #F0FDF4;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #334155;
-  --color-accent: #059669; /* Emerald 600 */
-  --color-accent-hover: #047857;
-  --color-accent-light: rgba(5, 150, 105, 0.08);
-  color-scheme: light;
-}
-
-/* 🌊 White + Sky / Light Blue Theme */
-body.theme-sky {
-  --color-bg: #F8FAFC;
-  --color-sidebar: #FFFFFF;
-  --color-card: #FFFFFF;
-  --color-border: #BAE6FD; /* Soft Sky border */
-  --color-bubble-ai: #F0F9FF;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #334155;
-  --color-accent: #0284C7; /* Sky 600 */
-  --color-accent-hover: #0369A1;
-  --color-accent-light: rgba(2, 132, 199, 0.08);
-  color-scheme: light;
-}
-
-/* Backwards compatibility aliases */
-body.theme-slate {
-  --color-bg: #FFFFFF;
-  --color-sidebar: #FFFBFB;
-  --color-card: #FFFFFF;
-  --color-border: #FEE2E2;
-  --color-bubble-ai: #FFF1F2;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #64748B;
+  --color-text-secondary: #475569;
   --color-accent: #E11D48;
   --color-accent-hover: #BE123C;
-  --color-accent-light: rgba(225, 29, 72, 0.08);
+  --color-accent-light: rgba(225, 29, 72, 0.10);
   color-scheme: light;
 }
 
-body.theme-emerald {
-  --color-bg: #FFFFFF;
-  --color-sidebar: #FBFCFA;
+/* 🌸 Rose / Crimson Studio Theme */
+body.theme-rose {
+  --color-bg: #F3EFF2;
+  --color-sidebar: #FAF7F9;
   --color-card: #FFFFFF;
-  --color-border: #E2E8F0;
-  --color-bubble-ai: #F0FDF4;
+  --color-border: #E8D5DF;
+  --color-bubble-ai: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-accent: #E11D48;
+  --color-accent-hover: #BE123C;
+  --color-accent-light: rgba(225, 29, 72, 0.10);
+  color-scheme: light;
+}
+
+/* 🌿 Mint / Emerald Studio Theme */
+body.theme-mint {
+  --color-bg: #EDF3F0;
+  --color-sidebar: #F6FAF8;
+  --color-card: #FFFFFF;
+  --color-border: #CBE2D6;
+  --color-bubble-ai: #FFFFFF;
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-accent: #059669;
   --color-accent-hover: #047857;
-  --color-accent-light: rgba(5, 150, 105, 0.08);
+  --color-accent-light: rgba(5, 150, 105, 0.10);
+  color-scheme: light;
+}
+
+/* 🌊 Sky / Cobalt Studio Theme */
+body.theme-sky {
+  --color-bg: #EDF2F8;
+  --color-sidebar: #F6F9FD;
+  --color-card: #FFFFFF;
+  --color-border: #C7DBEE;
+  --color-bubble-ai: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-accent: #0284C7;
+  --color-accent-hover: #0369A1;
+  --color-accent-light: rgba(2, 132, 199, 0.10);
+  color-scheme: light;
+}
+
+/* Backwards compatibility aliases */
+body.theme-slate,
+body.theme-cyberpunk {
+  --color-bg: #F3EFF2;
+  --color-sidebar: #FAF7F9;
+  --color-card: #FFFFFF;
+  --color-border: #E8D5DF;
+  --color-bubble-ai: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-accent: #E11D48;
+  --color-accent-hover: #BE123C;
+  --color-accent-light: rgba(225, 29, 72, 0.10);
+  color-scheme: light;
+}
+
+body.theme-emerald {
+  --color-bg: #EDF3F0;
+  --color-sidebar: #F6FAF8;
+  --color-card: #FFFFFF;
+  --color-border: #CBE2D6;
+  --color-bubble-ai: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-accent: #059669;
+  --color-accent-hover: #047857;
+  --color-accent-light: rgba(5, 150, 105, 0.10);
   color-scheme: light;
 }
 
 body.theme-light {
-  --color-bg: #FFFFFF;
-  --color-sidebar: #FAFCFE;
+  --color-bg: #EDF2F8;
+  --color-sidebar: #F6F9FD;
   --color-card: #FFFFFF;
-  --color-border: #E2E8F0;
-  --color-bubble-ai: #F0F9FF;
+  --color-border: #C7DBEE;
+  --color-bubble-ai: #FFFFFF;
   --color-text-primary: #0F172A;
-  --color-text-secondary: #64748B;
+  --color-text-secondary: #475569;
   --color-accent: #0284C7;
   --color-accent-hover: #0369A1;
-  --color-accent-light: rgba(2, 132, 199, 0.08);
-  color-scheme: light;
-}
-
-body.theme-cyberpunk {
-  --color-bg: #FFFFFF;
-  --color-sidebar: #FFFBFB;
-  --color-card: #FFFFFF;
-  --color-border: #FEE2E2;
-  --color-bubble-ai: #FFF1F2;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #64748B;
-  --color-accent: #E11D48;
-  --color-accent-hover: #BE123C;
-  --color-accent-light: rgba(225, 29, 72, 0.08);
+  --color-accent-light: rgba(2, 132, 199, 0.10);
   color-scheme: light;
 }
 
 @layer base {
   body {
-    font-family: 'Space Grotesk', sans-serif;
-    @apply transition-colors duration-300 bg-themeBg text-themeTextPrimary;
-    /* Clean subtle light ambient gradient */
-    background-image: 
-      radial-gradient(circle at 10% 15%, var(--color-accent-light), transparent 25%),
-      radial-gradient(circle at 90% 85%, rgba(241, 245, 249, 0.5), transparent 25%);
-    background-size: 100% 100%;
+    font-family: 'Inter', 'Space Grotesk', sans-serif;
+    @apply transition-colors duration-300 bg-themeBg text-themeTextPrimary antialiased;
+    background-image:
+      radial-gradient(circle at 8% 12%, var(--color-accent-light), transparent 32%),
+      radial-gradient(circle at 92% 88%, var(--color-accent-light), transparent 28%);
+    background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif;
@@ -143,18 +129,87 @@ body.theme-cyberpunk {
 
 @layer utilities {
   .glass-panel {
-    @apply bg-themeCard border border-themeBorder shadow-sm;
+    @apply bg-themeCard border border-themeBorder shadow-[0_8px_30px_-8px_rgba(15,23,42,0.08)];
   }
-  
+
   .glass-button {
-    @apply bg-themeSidebar border border-themeBorder shadow-sm hover:border-themeAccent transition-all duration-200;
+    @apply bg-themeCard border border-themeBorder shadow-sm hover:border-themeAccent hover:bg-themeSidebar active:scale-95 transition-all duration-200;
+  }
+
+  .animate-message-in {
+    animation: messageIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-fade-slide-up {
+    animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
-/* Custom Scrollbar for Chat Window */
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
