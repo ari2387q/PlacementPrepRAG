@@ -735,59 +735,69 @@ export function DashboardPages({
         {section === 'overview' && (
           <div className="space-y-6">
             {/* Metric Stat Cards */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className={card}>
-                <div className="flex items-center justify-between text-themeTextSecondary">
-                  <span className="text-xs font-semibold uppercase tracking-wider">GitHub Commits</span>
-                  <GitBranch size={16} className="text-themeAccent" />
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              <div className={`${card} hover:border-themeAccent/50`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-themeTextSecondary">GitHub Commits</span>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-themeAccent/10 text-themeAccent">
+                    <GitBranch size={16} />
+                  </div>
                 </div>
-                <div className="mt-3 text-3xl font-extrabold">{github?.activity_totals?.commits ?? 0}</div>
-                <p className="mt-1 text-xs text-themeTextSecondary">Recorded in past year</p>
+                <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">{github?.activity_totals?.commits ?? 0}</div>
+                <p className="mt-1 text-[11px] text-themeTextSecondary">Recorded in past year</p>
               </div>
 
-              <div className={card}>
-                <div className="flex items-center justify-between text-themeTextSecondary">
-                  <span className="text-xs font-semibold uppercase tracking-wider">LeetCode Solved</span>
-                  <Code2 size={16} className="text-themeAccent" />
+              <div className={`${card} hover:border-themeAccent/50`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-themeTextSecondary">LeetCode Solved</span>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-themeAccent/10 text-themeAccent">
+                    <Code2 size={16} />
+                  </div>
                 </div>
-                <div className="mt-3 text-3xl font-extrabold">
+                <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">
                   {leetcode ? leetcode.easy + leetcode.medium + leetcode.hard : 0}
                 </div>
-                <p className="mt-1 text-xs text-themeTextSecondary">Self-reported & verified</p>
+                <p className="mt-1 text-[11px] text-themeTextSecondary">Self-reported &amp; verified</p>
               </div>
 
-              <div className={card}>
-                <div className="flex items-center justify-between text-themeTextSecondary">
-                  <span className="text-xs font-semibold uppercase tracking-wider">Current Streak</span>
-                  <Flame size={16} className="text-amber-500" />
+              <div className={`${card} hover:border-amber-300`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-themeTextSecondary">Current Streak</span>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600">
+                    <Flame size={16} />
+                  </div>
                 </div>
-                <div className="mt-3 text-3xl font-extrabold flex items-baseline gap-1.5">
-                  {currentStreak} <span className="text-sm font-normal text-themeTextSecondary">days</span>
+                <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight flex items-baseline gap-1.5">
+                  {currentStreak} <span className="text-xs sm:text-sm font-medium text-themeTextSecondary">days</span>
                 </div>
-                <p className="mt-1 text-xs text-themeTextSecondary">Active preparation streak</p>
+                <p className="mt-1 text-[11px] text-themeTextSecondary">Active preparation streak</p>
               </div>
 
-              <div className={card}>
-                <div className="flex items-center justify-between text-themeTextSecondary">
-                  <span className="text-xs font-semibold uppercase tracking-wider">Longest Streak</span>
-                  <Trophy size={16} className="text-yellow-500" />
+              <div className={`${card} hover:border-yellow-300`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-themeTextSecondary">Longest Streak</span>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-yellow-500/15 text-yellow-600">
+                    <Trophy size={16} />
+                  </div>
                 </div>
-                <div className="mt-3 text-3xl font-extrabold flex items-baseline gap-1.5">
-                  {maxStreak} <span className="text-sm font-normal text-themeTextSecondary">days</span>
+                <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight flex items-baseline gap-1.5">
+                  {maxStreak} <span className="text-xs sm:text-sm font-medium text-themeTextSecondary">days</span>
                 </div>
-                <p className="mt-1 text-xs text-themeTextSecondary">Personal peak consistency</p>
+                <p className="mt-1 text-[11px] text-themeTextSecondary">Personal peak consistency</p>
               </div>
             </div>
 
             {/* Quick Link Cards to Key Features */}
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
               <div
                 onClick={() => onSectionChange('github')}
-                className={`${card} cursor-pointer group hover:border-themeAccent/50`}
+                className={`${card} cursor-pointer group hover:border-themeAccent/60`}
               >
                 <div className="flex items-center justify-between">
-                  <GitBranch className="text-themeAccent" size={20} />
-                  <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent transition-colors" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/10 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
+                    <GitBranch size={18} />
+                  </div>
+                  <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
                 <h3 className="mt-4 font-bold text-base">GitHub Activity</h3>
                 <p className="mt-1 text-xs text-themeTextSecondary leading-relaxed">
@@ -797,11 +807,13 @@ export function DashboardPages({
 
               <div
                 onClick={() => onSectionChange('leetcode')}
-                className={`${card} cursor-pointer group hover:border-themeAccent/50`}
+                className={`${card} cursor-pointer group hover:border-themeAccent/60`}
               >
                 <div className="flex items-center justify-between">
-                  <Code2 className="text-themeAccent" size={20} />
-                  <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent transition-colors" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/10 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
+                    <Code2 size={18} />
+                  </div>
+                  <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
                 <h3 className="mt-4 font-bold text-base">LeetCode Tracker</h3>
                 <p className="mt-1 text-xs text-themeTextSecondary leading-relaxed">
@@ -811,11 +823,13 @@ export function DashboardPages({
 
               <div
                 onClick={() => onSectionChange('resume')}
-                className={`${card} cursor-pointer group hover:border-themeAccent/50`}
+                className={`${card} cursor-pointer group hover:border-themeAccent/60`}
               >
                 <div className="flex items-center justify-between">
-                  <FileText className="text-themeAccent" size={20} />
-                  <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent transition-colors" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/10 text-themeAccent group-hover:bg-themeAccent group-hover:text-white transition-colors">
+                    <FileText size={18} />
+                  </div>
+                  <ArrowUpRight size={16} className="text-themeTextSecondary group-hover:text-themeAccent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
                 <h3 className="mt-4 font-bold text-base">AI Resume Scorer</h3>
                 <p className="mt-1 text-xs text-themeTextSecondary leading-relaxed">
@@ -880,9 +894,9 @@ export function DashboardPages({
 
                 {github?.connected ? (
                   <div className="mt-5 space-y-4">
-                    <div className="flex items-center gap-3 rounded-2xl bg-themeCard/60 p-3 border border-themeBorder">
+                    <div className="flex items-center gap-3 rounded-2xl bg-themeBg p-3.5 border border-themeBorder">
                       {github.profile?.avatar_url && (
-                        <img src={github.profile.avatar_url} alt="" className="h-12 w-12 rounded-full" />
+                        <img src={github.profile.avatar_url} alt="" className="h-12 w-12 rounded-full border border-themeBorder" />
                       )}
                       <div>
                         <b className="text-sm">{github.profile?.name || github.profile?.login}</b>
@@ -942,7 +956,7 @@ export function DashboardPages({
                         href={repo.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="block rounded-2xl border border-themeBorder bg-themeCard/50 p-3.5 hover:border-themeAccent/50 transition-all group"
+                        className="block rounded-2xl border border-themeBorder bg-themeBg p-3.5 hover:bg-themeSidebar hover:border-themeAccent/60 transition-all group"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="font-bold text-xs group-hover:text-themeAccent transition-colors">
@@ -1045,7 +1059,7 @@ export function DashboardPages({
                           href={pr.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="block rounded-2xl border border-themeBorder bg-themeCard/40 p-3 hover:border-themeAccent/50 transition-all"
+                          className="block rounded-2xl border border-themeBorder bg-themeBg p-3 hover:bg-themeSidebar hover:border-themeAccent/60 transition-all"
                         >
                           <b className="text-xs font-semibold block line-clamp-1">{pr.title}</b>
                           <p className="mt-1 text-[10px] text-themeTextSecondary capitalize">
@@ -1069,7 +1083,7 @@ export function DashboardPages({
                           href={c.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="block rounded-2xl border border-themeBorder bg-themeCard/40 p-3 hover:border-themeAccent/50 transition-all"
+                          className="block rounded-2xl border border-themeBorder bg-themeBg p-3 hover:bg-themeSidebar hover:border-themeAccent/60 transition-all"
                         >
                           <b className="text-xs font-semibold block line-clamp-1">{c.message || 'Commit'}</b>
                           <p className="mt-1 text-[10px] text-themeTextSecondary">
@@ -1211,7 +1225,7 @@ export function DashboardPages({
                 {Object.entries(topics).map(([topic, solved]) => (
                   <div
                     key={topic}
-                    className="flex items-center justify-between rounded-2xl border border-themeBorder bg-themeCard/40 p-3.5 hover:border-themeAccent/40 transition-all"
+                    className="flex items-center justify-between rounded-2xl border border-themeBorder bg-themeBg p-3.5 hover:bg-themeSidebar hover:border-themeAccent/50 transition-all"
                   >
                     <div className="min-w-0 pr-2">
                       <span className="font-semibold text-xs block truncate" title={topic}>
@@ -1271,7 +1285,7 @@ export function DashboardPages({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                   <input
                     type="date"
                     value={selectedCalendarDate}
@@ -1294,7 +1308,7 @@ export function DashboardPages({
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-2xl bg-themeCard/40 border border-themeBorder p-3 flex items-center justify-between">
+                <div className="mt-4 rounded-2xl bg-themeBg border border-themeBorder p-3 flex items-center justify-between">
                   <span className="text-xs text-themeTextSecondary">Solves recorded on {selectedCalendarDate}:</span>
                   <b className="text-sm text-themeAccent font-extrabold">
                     {dailySolves[selectedCalendarDate] || 0} problems
@@ -1370,7 +1384,7 @@ export function DashboardPages({
                     className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                       resourceFilter === cat
                         ? 'bg-themeAccent text-white shadow-sm'
-                        : 'bg-themeCard/60 border border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary'
+                        : 'bg-themeCard border border-themeBorder text-themeTextSecondary hover:text-themeTextPrimary hover:border-themeAccent/50'
                     }`}
                   >
                     {cat}
@@ -1463,7 +1477,7 @@ export function DashboardPages({
                   ].map((contest, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between rounded-2xl border border-themeBorder bg-themeCard/40 p-4 hover:border-themeAccent/40 transition-all"
+                      className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-2xl border border-themeBorder bg-themeBg p-4 hover:bg-themeSidebar hover:border-themeAccent/50 transition-all"
                     >
                       <div>
                         <div className="flex items-center gap-2">
@@ -1499,19 +1513,19 @@ export function DashboardPages({
                 </div>
 
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between rounded-2xl border border-themeBorder bg-themeCard/40 p-3.5">
+                  <div className="flex items-center justify-between rounded-2xl border border-themeBorder bg-themeBg p-3.5">
                     <div>
                       <b className="text-xs font-bold block">Opportunity Radar</b>
                       <span className="text-[11px] text-themeTextSecondary">Filter hiring drives and hackathons</span>
                     </div>
                     <button
                       onClick={() => setEmailSyncEnabled(!emailSyncEnabled)}
-                      className={`h-6 w-11 rounded-full p-0.5 transition-colors ${
+                      className={`h-6 w-11 rounded-full p-0.5 transition-colors flex-shrink-0 ${
                         emailSyncEnabled ? 'bg-themeAccent' : 'bg-slate-300'
                       }`}
                     >
                       <div
-                        className={`h-5 w-5 rounded-full bg-white transition-transform ${
+                        className={`h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
                           emailSyncEnabled ? 'translate-x-5' : 'translate-x-0'
                         }`}
                       />
@@ -1530,7 +1544,7 @@ export function DashboardPages({
                     ].map(sender => (
                       <label
                         key={sender.key}
-                        className="flex items-center gap-2.5 rounded-xl border border-themeBorder bg-themeCard/30 px-3 py-2 text-xs cursor-pointer hover:border-themeAccent/40 transition-all"
+                        className="flex items-center gap-2.5 rounded-xl border border-themeBorder bg-themeBg px-3 py-2.5 text-xs cursor-pointer hover:bg-themeSidebar hover:border-themeAccent/50 transition-all"
                       >
                         <input
                           type="checkbox"
@@ -1550,11 +1564,11 @@ export function DashboardPages({
                     <span className="text-[11px] font-bold text-themeTextSecondary uppercase tracking-wider block">
                       Latest Detected Opportunities
                     </span>
-                    <div className="rounded-xl border border-themeBorder bg-themeCard/40 p-3 text-xs">
+                    <div className="rounded-xl border border-themeBorder bg-themeBg p-3 text-xs">
                       <b className="block text-themeAccent font-semibold">TCS National Qualifier Test (NQT)</b>
                       <p className="text-[11px] text-themeTextSecondary mt-0.5">Registration window open for 2026 Batch</p>
                     </div>
-                    <div className="rounded-xl border border-themeBorder bg-themeCard/40 p-3 text-xs">
+                    <div className="rounded-xl border border-themeBorder bg-themeBg p-3 text-xs">
                       <b className="block text-themeAccent font-semibold">Amazon Future Engineer Hiring</b>
                       <p className="text-[11px] text-themeTextSecondary mt-0.5">Application deadline approaching on Unstop</p>
                     </div>
@@ -1596,7 +1610,7 @@ export function DashboardPages({
                     <label className="text-xs font-semibold text-themeTextSecondary block mb-1.5">
                       Upload Resume PDF
                     </label>
-                    <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-themeBorder bg-themeCard/40 p-6 text-center cursor-pointer hover:border-themeAccent transition-all">
+                    <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-themeBorder bg-themeBg p-6 text-center cursor-pointer hover:bg-themeSidebar hover:border-themeAccent transition-all">
                       <Upload size={24} className="text-themeAccent mb-2" />
                       <span className="text-xs font-semibold">
                         {resumeFile ? resumeFile.name : 'Choose PDF resume or drag here'}
@@ -1651,13 +1665,21 @@ export function DashboardPages({
                     </span>
 
                     {/* Category Breakdown */}
-                    <div className="grid grid-cols-2 gap-2.5 mt-4 text-left">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 text-left">
                       {Object.entries(resumeReport.category_scores || {}).map(([cat, val]) => (
-                        <div key={cat} className="rounded-2xl border border-themeBorder bg-themeCard/40 p-3">
-                          <span className="text-[10px] uppercase font-bold text-themeTextSecondary block capitalize">
-                            {cat.replace('_', ' ')}
-                          </span>
-                          <b className="text-base font-extrabold">{val}%</b>
+                        <div key={cat} className="rounded-2xl border border-themeBorder bg-themeBg p-3.5 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] uppercase font-bold text-themeTextSecondary capitalize">
+                              {cat.replace('_', ' ')}
+                            </span>
+                            <b className="text-sm font-extrabold text-themeTextPrimary">{val}%</b>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-themeBorder/70 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-themeAccent transition-all duration-700"
+                              style={{ width: `${Math.min(100, Math.max(0, Number(val) || 0))}%` }}
+                            />
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -1710,7 +1732,7 @@ export function DashboardPages({
                     <h3 className="font-bold text-base mb-4">STAR-Method Bullet Polish</h3>
                     <div className="space-y-4">
                       {resumeReport.bullet_rewrites.map((rw, i) => (
-                        <div key={i} className="rounded-2xl border border-themeBorder bg-themeCard/40 p-4 space-y-2">
+                        <div key={i} className="rounded-2xl border border-themeBorder bg-themeBg p-4 space-y-2">
                           <div>
                             <span className="text-[10px] font-bold text-red-500 uppercase">Original Bullet:</span>
                             <p className="text-xs text-themeTextSecondary mt-0.5">{rw.original}</p>
@@ -1729,7 +1751,7 @@ export function DashboardPages({
                 {/* Custom Interview Questions for Candidate */}
                 {resumeReport.custom_interview_questions?.length > 0 && (
                   <section className={card}>
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                       <h3 className="font-bold text-base">Custom Mock Interview Questions</h3>
                       <button
                         onClick={() =>
@@ -1749,7 +1771,7 @@ export function DashboardPages({
                       {resumeReport.custom_interview_questions.map((q, idx) => (
                         <div
                           key={idx}
-                          className="flex items-start justify-between gap-3 rounded-2xl border border-themeBorder bg-themeCard/40 p-3.5 hover:border-themeAccent/40 transition-all"
+                          className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3 rounded-2xl border border-themeBorder bg-themeBg p-3.5 hover:bg-themeSidebar hover:border-themeAccent/50 transition-all"
                         >
                           <span className="text-xs text-themeTextPrimary font-medium">
                             {idx + 1}. {q}
@@ -1773,11 +1795,18 @@ export function DashboardPages({
         {/* ── SETTINGS TAB ────────────────────────────────────────────────────────── */}
         {section === 'settings' && (
           <section className={`${card} max-w-2xl`}>
-            <Settings className="mb-4 text-themeAccent" size={24} />
-            <h2 className="text-lg font-bold">Account Settings</h2>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-themeAccent/10 text-themeAccent">
+                <Settings size={20} />
+              </div>
+              <div>
+                <h2 className="text-lg font-bold leading-tight">Account Settings</h2>
+                <p className="text-xs text-themeTextSecondary">Manage Google sign-in and cloud sync</p>
+              </div>
+            </div>
             {user ? (
               <>
-                <div className="mt-5 flex items-center gap-3">
+                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-themeBorder bg-themeBg p-3.5">
                   {user.picture ? (
                     <img className="h-12 w-12 rounded-full" src={user.picture} alt="" />
                   ) : (
